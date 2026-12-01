@@ -294,6 +294,13 @@ dg.ctl.send("get boot")</script>
           <regex>^ptfa(?:\s+(.*))?$</regex>
         </Alias>
         <Alias isActive="yes" isFolder="no">
+          <name>ptbow</name>
+          <script>dg.ctl.loopStart("ptbow", matches[2])</script>
+          <command />
+          <packageName />
+          <regex>^ptbow(?:\s+(.*))?$</regex>
+        </Alias>
+        <Alias isActive="yes" isFolder="no">
           <name>ptbrawl</name>
           <script>dg.ctl.loopStart("ptbrawl", matches[2])</script>
           <command />
@@ -2673,7 +2680,7 @@ local function attackLoop(label, nextCmd, supply)
       t = t or S.t
       cancel(stallTimer)
       S.n = S.n + 1
-      C.send(nextCmd(S, t, S.again))
+      C.sendAll(C.split(nextCmd(S, t, S.again)))   -- (split: one result may hold several commands, e.g. "nock dart;att target")
       S.again = false
       stallTimer = after(CFG.stall, function()
         stallTimer = nil
@@ -3016,6 +3023,7 @@ local POWER_LOOPS = {   -- loop name = { label, attack, supply }
   stingk  = { fixed("sting {t}"), false },           ptsting  = { fixed("sting {t}"), true },
   breathk = { fixed("breathe fire at {t}"), false }, ptbreath = { fixed("breathe fire at {t}"), true },
   webk    = { webCmd, false },                       ptweb    = { webCmd, true },
+  ptbow   = { function(S, t) return "nock " .. tostring(dg.ctl.bowAmmo or "dart") .. ";att " .. t end, true },   -- bow / blowgun: nock before every shot (dg.ctl.bowAmmo, default "dart")
   brawlk  = { fixed("punch {t}"), false },           ptbrawl  = { fixed("punch {t}"), true },   -- brawling: punch (like ptmart: vigor, renew trip, first target)
 }
 
@@ -3114,7 +3122,7 @@ local function wpnSwing(t)
   if name and not WSK.want then WSK.cur = wpnSkillOf(name) or WSK.cur end
   if not WPN.phase then dg.ctl.send("att " .. tostring(t)) end
 end
-local function wpnShot(t) if not WPN.phase then dg.ctl.send("nock arrow;att " .. tostring(t)) end end
+local function wpnShot(t) if not WPN.phase then dg.ctl.sendAll(dg.ctl.split("nock " .. tostring(dg.ctl.ammo or "arrow") .. ";att " .. tostring(t))) end end
 -- which skill to practice next: the first one after the current that is neither ready to train nor unavailable
 local function wpnNext()
   local n = #dg.ctlWeaponSet
@@ -3854,7 +3862,7 @@ end
 dg = dg or {}
 dg.ctl = dg.ctl or {}
 local C = dg.ctl
-C.version = "0.97"
+C.version = "0.98"
 
 ---------------------------------------------------------------------------
 -- config (dgcfg in game)
