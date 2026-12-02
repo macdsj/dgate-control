@@ -2132,6 +2132,11 @@ local function stealth(kind)
             dg.ctl.loopStop("in combat")
           end
         end },
+      -- "[ You hear the sound of roosters crowing. ]" = dawn: the dark is over, so stop sneaking
+      { "you hear the sound of roosters crowing", function()
+          dg.ctl.say(NAME .. ": roosters crowing -- it is dawn, stopping")
+          dg.ctl.loopStop("dawn")
+        end },
       -- the game bounced a command: try again in a moment
       { "type-ahead queue full",                function() step(2.5) end },
       -- any "[N sec. delay]": remember it so the watchdog waits it out; a cast also resumes from here
@@ -3862,7 +3867,7 @@ end
 dg = dg or {}
 dg.ctl = dg.ctl or {}
 local C = dg.ctl
-C.version = "0.98"
+C.version = "0.99"
 
 ---------------------------------------------------------------------------
 -- config (dgcfg in game)
