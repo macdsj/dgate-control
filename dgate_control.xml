@@ -2132,9 +2132,9 @@ local function stealth(kind)
             dg.ctl.loopStop("in combat")
           end
         end },
-      -- "[ You hear the sound of roosters crowing. ]" = dawn: the dark is over, so stop sneaking
-      { "you hear the sound of roosters crowing", function()
-          dg.ctl.say(NAME .. ": roosters crowing -- it is dawn, stopping")
+      -- "[ Daybreak. The sun has just risen. ]" = dawn: the dark is over, so stop sneaking
+      { "daybreak. the sun has just risen", function()
+          dg.ctl.say(NAME .. ": daybreak -- the sun is up, stopping")
           dg.ctl.loopStop("dawn")
         end },
       -- the game bounced a command: try again in a moment
@@ -3867,7 +3867,7 @@ end
 dg = dg or {}
 dg.ctl = dg.ctl or {}
 local C = dg.ctl
-C.version = "0.99"
+C.version = "1.00"
 
 ---------------------------------------------------------------------------
 -- config (dgcfg in game)
