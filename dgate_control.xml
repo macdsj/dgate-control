@@ -3635,14 +3635,14 @@ dg.ctlLoops = {
   -- above; the ROTATION ORDER is a guess, not verified from logs -- reorder or trim as needed).
   spk = { by_class = {
 
-    -- Raptorian: invoke water (the same spell as "invoke 6"), over and over. The cue is the "Weaving those runes"
-    -- line, same as wk. (It used to cast larrow; change the three "invoke water" below to go back.)
+    -- Raptorian: invoke 4 (ldart), over and over. The cue is the "Weaving those runes" line, same as wk.
+    -- (It used to cast larrow, then water; change the three "invoke 4" below to switch. wk is the water loop.)
     raptorian = {
-      qc = true, start = "invoke water {t}",
+      qc = true, start = "invoke 4 {t}",
       rules = {
-        { "Weaving those runes cost you",                 "invoke water {t}" },
-        { "you're too close",                             "invoke water {t}" },
-        { "you must move closer to your opponent's rank", "invoke water {t}" },
+        { "Weaving those runes cost you",                 "invoke 4 {t}" },
+        { "you're too close",                             "invoke 4 {t}" },
+        { "you must move closer to your opponent's rank", "invoke 4 {t}" },
       },
     },
 
@@ -3867,7 +3867,7 @@ end
 dg = dg or {}
 dg.ctl = dg.ctl or {}
 local C = dg.ctl
-C.version = "1.01"
+C.version = "1.02"
 
 ---------------------------------------------------------------------------
 -- config (dgcfg in game)
